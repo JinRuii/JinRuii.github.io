@@ -187,15 +187,15 @@ footer h2 {
   justify-content: center;
   gap: clamp(14px, 2vw, 24px);
   padding: 14px;
-  border: 1px solid #d4e6f5;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #edf6fd;
+  background: #fff;
   color: #355974;
   line-height: 1.4;
 }
 .research-channel:hover {
-  border-color: #9abdd9;
-  background: #e5f1fb;
+  border-color: #c8c8c8;
+  background: #f7f7f7;
   text-decoration: none;
 }
 .research-channel:focus-visible {

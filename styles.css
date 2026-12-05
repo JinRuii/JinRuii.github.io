@@ -170,6 +170,52 @@ footer h2 {
 .content-section p { margin: 0 0 15px; }
 .content-section strong { color: var(--heading); }
 .intro-section > p { font-size: 16px; }
+.research-channels { margin: 18px 0 0; }
+.research-channels p { margin: 0 0 11px; }
+.research-channel-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 570px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.research-channel {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 11px;
+  padding: 8px;
+  border: 1px solid #e0e7ed;
+  border-radius: 10px;
+  background: #f6f9fb;
+  color: #465869;
+  line-height: 1.4;
+}
+.research-channel:hover {
+  border-color: #b0c4d4;
+  background: #eef5fa;
+  text-decoration: none;
+}
+.research-channel:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.research-channel img {
+  display: block;
+  flex: 0 0 auto;
+  width: 116px;
+  height: 116px;
+  border-radius: 6px;
+  background: #fff;
+}
+.research-channel-label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+.research-channel-label strong { font-size: 15px; }
 .intro-section > .prospective-students-note {
   margin: 23px 0 0;
   padding: 0;
@@ -692,6 +738,7 @@ footer .copyright {
   .site-shell { width: calc(100% - 32px); }
   .content-section { padding: 34px 0; }
   .content-section h2, footer h2 { font-size: 25px; }
+  .research-channel { flex-direction: column; gap: 6px; text-align: center; }
   .research-list { grid-template-columns: 1fr; }
   .section-title-row { display: block; }
   .section-title-row h2 { margin-bottom: 8px; }

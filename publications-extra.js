@@ -7,7 +7,7 @@ const scholarAdditions = [
     title: "The mitigating effect of green space's spatial and temporal patterns on the urban heat island in the context of urban densification: A case study of Xi'an",
     authors: "Zhaowen Xu & Jin Rui",
     journal: "Sustainable Cities and Society 117, 105974",
-    abstract: "This study examines how green-space patterns and urban densification interact with urban heat-island conditions in Xi'an and identifies spatially differentiated implications for heat-mitigation planning.",
+    abstractUrl: "https://www.sciencedirect.com/science/article/pii/S2210670724007984#abstracts",
     doi: "https://doi.org/10.1016/j.scs.2024.105974",
     topics: ["climate", "health"]
   },
@@ -17,7 +17,7 @@ const scholarAdditions = [
     title: "Encouraging cycling through the improvement of streetscape perception: A bottom-up investigation into the relationship between street greening and bicycling volume",
     authors: "Qiao Zhang, Jin Rui & Yufei Wu",
     journal: "Applied Geography 171, 103388",
-    abstract: "This study links streetscape greening and perception measures with cycling volume and highlights spatially heterogeneous, bottom-up strategies for bicycle-friendly street improvement.",
+    abstractUrl: "https://www.sciencedirect.com/science/article/pii/S0143622824001930#abstracts",
     doi: "https://doi.org/10.1016/j.apgeog.2024.103388",
     topics: ["climate", "mobility", "health"]
   },
@@ -27,7 +27,7 @@ const scholarAdditions = [
     title: "Revealing disparities and driving factors in leisure activity segregation of residents and tourists: A data-driven analysis of smart phone data",
     authors: "Xun Zhang, Jin Rui, Geyang Xia, Junyan Yang, Chenfan Cai & Wenjia Zhao",
     journal: "Applied Geography 176, 103513",
-    abstract: "Using smartphone and POI data, this study examines spatiotemporal disparities in leisure-activity segregation between residents and tourists and identifies differentiated built-environment drivers.",
+    abstractUrl: "https://www.sciencedirect.com/science/article/pii/S0143622825000086#abstracts",
     doi: "https://doi.org/10.1016/j.apgeog.2025.103513",
     topics: ["mobility", "health"]
   },
@@ -37,7 +37,7 @@ const scholarAdditions = [
     title: "Coexistence of urban decay and crime? Exploring the association of physical disorder and streetscape perceptions with crime density",
     authors: "Rongyi Sun, Linggui Liu, Jin Rui, Xiao Rong & Yuheng Tu",
     journal: "Applied Geography 194, 104125",
-    abstract: "This study quantifies fine-grained physical disorder and multidimensional streetscape perceptions from street-view imagery and evaluates their nonlinear associations with crime density using spatially augmented explainable machine learning.",
+    abstractUrl: "https://www.sciencedirect.com/science/article/pii/S0143622826002353#abstracts",
     doi: "https://doi.org/10.1016/j.apgeog.2026.104125",
     topics: ["health"]
   },
@@ -47,7 +47,7 @@ const scholarAdditions = [
     title: "Unpacking spatial-digital coupling: nonlinear morphological association ranges and spatially heterogeneous built-environment relationships in Beijing",
     authors: "Zuozheng Shi, Senyang Yao, Jin Rui, Changran Li & Wen Ouyang",
     journal: "City and Environment Interactions, 100438",
-    abstract: "This study examines spatial-digital coupling in Beijing using mobile-signalling and network-traffic data together with XGBoost, SHAP and geographically weighted modelling to reveal nonlinear thresholds and localized built-environment relationships.",
+    abstractUrl: "https://www.sciencedirect.com/science/article/pii/S2590252026001455#abstracts",
     doi: "https://doi.org/10.1016/j.cacint.2026.100438",
     topics: ["mobility"]
   },
@@ -58,7 +58,7 @@ const scholarAdditions = [
     title: "Seasonal characteristics and urban morphological drivers of street scale land surface temperature: Evidence from Lhasa on the Qinghai–Tibet Plateau, China",
     authors: "Zi Wang, Sibing Ji, Rui Zhou, Yang Yu & Jin Rui",
     journal: "Environment, Development and Sustainability",
-    abstract: "This study combines Landsat observations with geographically weighted machine learning to examine how street form relates to land surface temperature in Lhasa across seasons. In summer, green-space aggregation was the strongest predictor, and cooling from vegetation strengthened above a fractional vegetation cover of 0.24. In winter, building height and density played a larger role. The findings support season-specific approaches to street design in high-altitude cities.",
+    abstractUrl: "https://link.springer.com/article/10.1007/s10668-026-08305-1#Abs1",
     doi: "https://doi.org/10.1007/s10668-026-08305-1",
     topics: ["climate"],
     thumbnail: {
@@ -73,7 +73,7 @@ const scholarAdditions = [
     title: "Accessible parks, unequal represented environmental quality? Child- and older-adult-related park-use contexts in Beijing through multimodal social media data",
     authors: "Jiaqi Zhang, Jin Rui & Zhiqiang Wu",
     journal: "Applied Geography 198, 104246",
-    abstract: "Using social media images and text alongside demographic and park data, this study compares green-space exposure and the environmental experiences represented in posts about children and older adults in Beijing. It examines parks within an 800-metre walking network around low-exposure communities and compares perceptions of accessibility, usability, attractiveness and safety. Attractiveness most strongly explained emotional responses in both age groups, and the relationships with greenness, amenities and park size were nonlinear.",
+    abstractUrl: "https://www.sciencedirect.com/science/article/pii/S0143622826003565#abstracts",
     doi: "https://doi.org/10.1016/j.apgeog.2026.104246",
     topics: ["climate", "health"],
     thumbnail: {
@@ -101,11 +101,11 @@ function publicationHtml(item, featured = false) {
   return `<article${featured ? ' class="publication-card"' : ""}>
     ${thumbnail}
     <div class="publication-details">
-      <${titleTag} class="publication-title"><button type="button" data-publication="${item.id}">${item.title}</button></${titleTag}>
+      <${titleTag} class="publication-title"><a href="${item.abstractUrl}" target="_blank" rel="noreferrer">${item.title}</a></${titleTag}>
       <p class="publication-authors">${authorHtml(item.authors)}</p>
       <p class="publication-venue"><em>${item.journal}</em> · ${item.date}${doi}</p>
       <div class="publication-actions">
-        <button type="button" data-publication="${item.id}">Abstract</button>
+        <a class="publication-abstract-link" href="${item.abstractUrl}" target="_blank" rel="noreferrer">Abstract <span aria-hidden="true">↗︎</span></a>
         <a href="${item.doi}" target="_blank" rel="noreferrer">Full text <span aria-hidden="true">↗︎</span></a>
       </div>
     </div>

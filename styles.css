@@ -507,6 +507,35 @@ footer h2 {
   margin-bottom: 15px;
   border-radius: 10px;
 }
+.project-banner-drift {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+.project-banner-drift .project-banner { margin-bottom: 0; }
+.project-banner-drift-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent 49%, #000 69%);
+}
+.project-list.is-playing-banners .project-banner-drift-overlay { display: block; }
+.project-banner-drift-overlay::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--banner-art) center / 100% 100% no-repeat;
+  transform-origin: right center;
+  animation: project-bubble-drift 5.12s ease-in-out infinite;
+}
+@keyframes project-bubble-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(5%, -2.5%) scale(1.12); }
+  50% { transform: translate(6.5%, 2%) scale(1.15); }
+  75% { transform: translate(0, 2.5%) scale(1.16); }
+}
 .project-eyebrow {
   margin: 0 0 5px !important;
   color: var(--light-muted);

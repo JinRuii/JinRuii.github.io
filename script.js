@@ -490,21 +490,27 @@ if (journeyVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").match
   observer.observe(journeyVideo);
 }
 
-const projectBanner = document.querySelector("#sinking-city-banner");
+const projectBanners = document.querySelector("#research-project-list");
 const projectMotionToggle = document.querySelector(".project-motion-toggle");
-if (projectBanner && projectMotionToggle) {
-  const stillSource = projectBanner.getAttribute("src");
+if (projectBanners && projectMotionToggle) {
+  const sinkingCity = projectBanners.querySelector("#sinking-city-banner");
+  const stillSource = sinkingCity.getAttribute("src");
+  projectBanners.querySelectorAll(".project-banner-drift").forEach((banner) => {
+    const image = banner.querySelector("img");
+    banner.style.setProperty("--banner-art", `url("${image.src}")`);
+  });
   let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function renderProjectBanner() {
-    projectBanner.src = playing ? projectBanner.dataset.motionSrc : stillSource;
-    projectMotionToggle.textContent = playing ? "Pause animation" : "Play animation";
+  function renderProjectBanners() {
+    projectBanners.classList.toggle("is-playing-banners", playing);
+    sinkingCity.src = playing ? sinkingCity.dataset.motionSrc : stillSource;
+    projectMotionToggle.textContent = playing ? "Pause animations" : "Play animations";
   }
 
   projectMotionToggle.addEventListener("click", () => {
     playing = !playing;
-    renderProjectBanner();
+    renderProjectBanners();
   });
-  renderProjectBanner();
+  renderProjectBanners();
   projectMotionToggle.hidden = false;
 }

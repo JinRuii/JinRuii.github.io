@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://jinruii.github.io/assets/jin-rui-portrait.jpg">
   <title>Research | Jin Rui</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=20261205-7">
-  <script src="/script.js?v=20261205-7" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261205-8">
+  <script src="/script.js?v=20261205-8" defer></script>
 </head>
 <body>
   <div id="top">
@@ -75,10 +75,16 @@
             </article>
           </div>
         </section><section class="content-section" id="projects">
-          <h2>Research Projects</h2>
-          <div class="project-list">
+          <div class="section-title-row">
+            <h2>Research Projects</h2>
+            <button class="project-motion-toggle" type="button" aria-controls="research-project-list" hidden>Play animations</button>
+          </div>
+          <div class="project-list" id="research-project-list">
             <article>
-              <img class="project-banner" src="/assets/research-projects/joined-up-landscapes.webp" width="1080" height="360" loading="lazy" decoding="async" alt="A wooded river. Project partners: City St George’s, King’s College London and University of Reading.">
+              <div class="project-banner-drift">
+                <img class="project-banner" src="/assets/research-projects/joined-up-landscapes.webp" width="1080" height="360" loading="lazy" decoding="async" alt="A wooded river. Project partners: City St George’s, King’s College London and University of Reading.">
+                <div class="project-banner-drift-overlay" aria-hidden="true"></div>
+              </div>
               <p class="project-eyebrow">NERC · Researcher Co-Lead</p>
               <h3>Joined-up Landscapes</h3>
               <p>A transdisciplinary programme examining how nature-based solutions can support climate adaptation, sustainable food systems and resilient landscapes across the UK.</p>
@@ -92,11 +98,13 @@
               <p class="project-links">
                 <a class="arrow-link" href="https://www.sinking-city.com/about" target="_blank" rel="noreferrer">Project website <span aria-hidden="true">↗</span></a>
                 <a class="arrow-link" href="https://www.instagram.com/sinkingcityproject/" target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-                <button class="project-motion-toggle" type="button" aria-controls="sinking-city-banner" hidden>Play animation</button>
               </p>
             </article>
             <article>
-              <img class="project-banner" src="/assets/research-projects/colouring-indonesia.webp" width="1080" height="360" loading="lazy" decoding="async" alt="An aerial view of red-roofed buildings in Indonesia. Project partners: King’s College London and Institut Teknologi Bandung.">
+              <div class="project-banner-drift">
+                <img class="project-banner" src="/assets/research-projects/colouring-indonesia.webp" width="1080" height="360" loading="lazy" decoding="async" alt="An aerial view of red-roofed buildings in Indonesia. Project partners: King’s College London and Institut Teknologi Bandung.">
+                <div class="project-banner-drift-overlay" aria-hidden="true"></div>
+              </div>
               <p class="project-eyebrow">Open data &amp; urban resilience</p>
               <h3>Colouring Indonesia</h3>
               <p>An open urban-data platform supporting the integration of building information, blue-green infrastructure, disaster management and community resilience data.</p>

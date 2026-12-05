@@ -53,8 +53,8 @@ function applyPublicationFilter(topic) {
     const topics = publicationTopics.get(publicationTitle(article)) || [];
     article.hidden = topic !== "all" && !topics.includes(topic);
   });
-  publicationPage.querySelectorAll(".publication-year").forEach((heading) => {
-    heading.hidden = topic !== "all";
+  publicationPage.querySelectorAll(".publication-year-group").forEach((group) => {
+    group.hidden = !group.querySelector("article:not([hidden])");
   });
   publicationPage.querySelectorAll(".publication-filters button").forEach((button) => {
     const isActive = button.dataset.topic === topic;
@@ -65,10 +65,6 @@ function applyPublicationFilter(topic) {
 
 document.querySelectorAll(".publication-filters button").forEach((button) => {
   const topic = button.dataset.topic;
-  const count = topic === "all"
-    ? publicationTopics.size
-    : [...publicationTopics.values()].filter((topics) => topics.includes(topic)).length;
-  button.querySelector("span").textContent = String(count);
   button.addEventListener("click", () => applyPublicationFilter(topic));
 });
 
@@ -76,6 +72,11 @@ const publications = [
   {
     id: "street-scale-cyclist-heat-exposure",
     date: "Jan 2027",
+    onlineDate: "2026-10-20",
+    thumbnail: {
+      file: "melbourne-cycling-heat.webp",
+      alt: "Two maps compare Melbourne cycling density in non-heatwave and heatwave conditions"
+    },
     title: "Street-scale heat exposure mapping for urban cyclists: Integrating vision transformer-GAN with aggregated Strava cycling activity data",
     authors: "Jin Rui & Zhaowen Xu",
     journal: "Transportation Research Part A: Policy and Practice 215, 105317",
@@ -86,6 +87,11 @@ const publications = [
   {
     id: "seeing-prosperity-crime",
     date: "Jan 2027",
+    onlineDate: "2026-10-13",
+    thumbnail: {
+      file: "urban-prosperity-and-crime.webp",
+      alt: "Graphical abstract comparing urban crime and perceived wealth in Chinese cities"
+    },
     title: "Seeing prosperity, confronting crime: Infrastructure inequality and perceived wealth in Chinese cities",
     authors: "Ziwen He, Wenlin Zhao & Jin Rui",
     journal: "Land Use Policy 172, 108373",
@@ -115,7 +121,12 @@ const publications = [
   },
   {
     id: "urban-browning-flood-susceptibility",
-    date: "2026",
+    date: "Nov 2026",
+    onlineDate: "2026-10-30",
+    thumbnail: {
+      file: "gba-flood-susceptibility.webp",
+      alt: "Share of grid cells with high or very high modeled flood susceptibility: 29.80% at baseline and 58.79% in the strongest browning scenario"
+    },
     title: "Is urban browning more than impervious expansion? Linking landscape-pattern reorganization to flood susceptibility in the Greater Bay Area",
     authors: "Jingyao Cui, Yichen Zhang, Jiquan Zhang, Jin Rui & Li Guo",
     journal: "Sustainable Cities and Society 152, 108059",
@@ -275,7 +286,7 @@ const publications = [
   },
   {
     id: "digital-quality-gradient",
-    date: "2026",
+    date: "Aug 2026",
     title: "Digital quality gradient and the burden of elderly depression: A spatial multi kernel SVR analysis of socio economically vulnerable groups in England",
     authors: "Jin Rui, Yijing Li, Hector D. Menendez & Mariana Pinto da Costa",
     journal: "DIGITAL HEALTH 12, 1-17",
@@ -490,11 +501,12 @@ function openPublication(publication, trigger) {
   showModal(publicationModal, trigger);
 }
 
-document.querySelectorAll("[data-publication]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const publication = publications.find((item) => item.id === button.dataset.publication);
-    if (publication && publicationModal) openPublication(publication, button);
-  });
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-publication]");
+  if (!button || !publicationModal) return;
+
+  const publication = publications.find((item) => item.id === button.dataset.publication);
+  if (publication) openPublication(publication, button);
 });
 
 document.querySelector("#view-all-publications")?.addEventListener("click", (event) => {

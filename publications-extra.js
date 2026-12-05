@@ -1,4 +1,4 @@
-// Additional journal and preprint records; avoid listing published articles twice.
+// Additional journal records and the shared publication listings.
 
 const scholarAdditions = [
   {
@@ -9,8 +9,7 @@ const scholarAdditions = [
     journal: "Sustainable Cities and Society 117, 105974",
     abstract: "This study examines how green-space patterns and urban densification interact with urban heat-island conditions in Xi'an and identifies spatially differentiated implications for heat-mitigation planning.",
     doi: "https://doi.org/10.1016/j.scs.2024.105974",
-    topics: ["climate", "health"],
-    kind: "journal"
+    topics: ["climate", "health"]
   },
   {
     id: "street-greening-cycling",
@@ -20,8 +19,7 @@ const scholarAdditions = [
     journal: "Applied Geography 171, 103388",
     abstract: "This study links streetscape greening and perception measures with cycling volume and highlights spatially heterogeneous, bottom-up strategies for bicycle-friendly street improvement.",
     doi: "https://doi.org/10.1016/j.apgeog.2024.103388",
-    topics: ["climate", "mobility", "health"],
-    kind: "journal"
+    topics: ["climate", "mobility", "health"]
   },
   {
     id: "leisure-activity-segregation",
@@ -31,19 +29,17 @@ const scholarAdditions = [
     journal: "Applied Geography 176, 103513",
     abstract: "Using smartphone and POI data, this study examines spatiotemporal disparities in leisure-activity segregation between residents and tourists and identifies differentiated built-environment drivers.",
     doi: "https://doi.org/10.1016/j.apgeog.2025.103513",
-    topics: ["mobility", "health"],
-    kind: "journal"
+    topics: ["mobility", "health"]
   },
   {
     id: "coexistence-urban-decay-crime",
-    date: "2026",
+    date: "Sep 2026",
     title: "Coexistence of urban decay and crime? Exploring the association of physical disorder and streetscape perceptions with crime density",
     authors: "Rongyi Sun, Linggui Liu, Jin Rui, Xiao Rong & Yuheng Tu",
     journal: "Applied Geography 194, 104125",
     abstract: "This study quantifies fine-grained physical disorder and multidimensional streetscape perceptions from street-view imagery and evaluates their nonlinear associations with crime density using spatially augmented explainable machine learning.",
     doi: "https://doi.org/10.1016/j.apgeog.2026.104125",
-    topics: ["health"],
-    kind: "journal"
+    topics: ["health"]
   },
   {
     id: "spatial-digital-coupling",
@@ -53,138 +49,108 @@ const scholarAdditions = [
     journal: "City and Environment Interactions, 100438",
     abstract: "This study examines spatial-digital coupling in Beijing using mobile-signalling and network-traffic data together with XGBoost, SHAP and geographically weighted modelling to reveal nonlinear thresholds and localized built-environment relationships.",
     doi: "https://doi.org/10.1016/j.cacint.2026.100438",
-    topics: ["mobility"],
-    kind: "journal"
+    topics: ["mobility"]
   },
   {
-    id: "ai-human-building-typology",
-    date: "Jul 2026",
-    title: "AI vs Human Expert Reasoning: Assessing Agreements in Building Typology Predictions based on Street View Imagery",
-    authors: "Zahratu Shabrina, Muhammad Asa, Jin Rui, Lu Yin & Stephen Law",
-    journal: "arXiv preprint arXiv:2607.14756",
-    abstract: "This preprint compares vision-language-model and human-expert reasoning for building-typology prediction from street-view imagery, evaluating agreement across building construction, use and storey tasks.",
-    doi: "https://arxiv.org/abs/2607.14756",
-    topics: ["mobility"],
-    kind: "preprint"
+    id: "lhasa-street-temperature",
+    date: "Nov 2026",
+    onlineDate: "2026-11-13",
+    title: "Seasonal characteristics and urban morphological drivers of street scale land surface temperature: Evidence from Lhasa on the Qinghai–Tibet Plateau, China",
+    authors: "Zi Wang, Sibing Ji, Rui Zhou, Yang Yu & Jin Rui",
+    journal: "Environment, Development and Sustainability",
+    abstract: "This study combines Landsat observations with geographically weighted machine learning to examine how street form relates to land surface temperature in Lhasa across seasons. In summer, green-space aggregation was the strongest predictor, and cooling from vegetation strengthened above a fractional vegetation cover of 0.24. In winter, building height and density played a larger role. The findings support season-specific approaches to street design in high-altitude cities.",
+    doi: "https://doi.org/10.1007/s10668-026-08305-1",
+    topics: ["climate"],
+    thumbnail: {
+      file: "lhasa-street-temperature.webp",
+      alt: "Summer and winter street-level land surface temperature maps for Lhasa"
+    }
   },
   {
-    id: "flood-susceptibility-ssrn",
-    date: "",
-    title: "Geographical simulation of routine and extreme flood susceptibility: A Machine-Learning Scenario Analysis for a Sinking City",
-    authors: "Jin Rui, Zahratu Shabrina, Emma Colven & S.A.H. Saut",
-    journal: "Available at SSRN 7324977",
-    abstract: "Working paper listed on Google Scholar. See the SSRN record for the full abstract and manuscript.",
-    doi: "https://ssrn.com/abstract=7324977",
+    id: "beijing-park-access",
+    date: "Jan 2027",
+    onlineDate: "2026-11-09",
+    title: "Accessible parks, unequal represented environmental quality? Child- and older-adult-related park-use contexts in Beijing through multimodal social media data",
+    authors: "Jiaqi Zhang, Jin Rui & Zhiqiang Wu",
+    journal: "Applied Geography 198, 104246",
+    abstract: "Using social media images and text alongside demographic and park data, this study compares green-space exposure and the environmental experiences represented in posts about children and older adults in Beijing. It examines parks within an 800-metre walking network around low-exposure communities and compares perceptions of accessibility, usability, attractiveness and safety. Attractiveness most strongly explained emotional responses in both age groups, and the relationships with greenness, amenities and park size were nonlinear.",
+    doi: "https://doi.org/10.1016/j.apgeog.2026.104246",
     topics: ["climate", "health"],
-    kind: "preprint"
+    thumbnail: {
+      file: "beijing-park-access.webp",
+      alt: "Graphical abstract comparing park experiences for older adults and children in Beijing"
+    }
   }
 ];
 
-scholarAdditions.forEach((item) => {
-  publicationTopics.set(item.title, item.topics);
+scholarAdditions.forEach(({ topics, ...item }) => {
+  publicationTopics.set(item.title, topics);
   if (!publications.some((publication) => publication.id === item.id)) {
-    publications.push({
-      id: item.id,
-      date: item.date,
-      title: item.title,
-      authors: item.authors,
-      journal: item.journal,
-      abstract: item.abstract,
-      doi: item.doi,
-      pdf: ""
-    });
+    publications.push(item);
   }
 });
 
-const preprintIds = new Set([
-  "ai-human-building-typology",
-  "flood-susceptibility-ssrn"
-]);
-
-function authorHtml(authors) {
-  return authors.replaceAll("Jin Rui", `<a href="${scholarUrl}" target="_blank" rel="noreferrer">Jin Rui</a>`);
+function publicationHtml(item, featured = false) {
+  const titleTag = featured ? "h3" : "h4";
+  const figureUrl = featured ? `/assets/publications/${item.thumbnail.file}` : "";
+  const thumbnail = featured ? `
+    <a class="publication-thumbnail" href="${figureUrl}" target="_blank" rel="noreferrer" title="Open figure in a new tab">
+      <img src="${figureUrl}" alt="${item.thumbnail.alt}" loading="lazy" decoding="async">
+    </a>` : "";
+  const doi = featured ? "" : ` · <a href="${item.doi}" target="_blank" rel="noreferrer">${item.doi.replace("https://doi.org/", "")}</a>`;
+  return `<article${featured ? ' class="publication-card"' : ""}>
+    ${thumbnail}
+    <div class="publication-details">
+      <${titleTag} class="publication-title"><button type="button" data-publication="${item.id}">${item.title}</button></${titleTag}>
+      <p class="publication-authors">${authorHtml(item.authors)}</p>
+      <p class="publication-venue"><em>${item.journal}</em> · ${item.date}${doi}</p>
+      <div class="publication-actions">
+        <button type="button" data-publication="${item.id}">Abstract</button>
+        <a href="${item.doi}" target="_blank" rel="noreferrer">Full text <span aria-hidden="true">↗︎</span></a>
+      </div>
+    </div>
+  </article>`;
 }
 
-function outputHtml(item, linkLabel = "Full text") {
-  const linkText = item.doi?.includes("doi.org/") ? item.doi.split("doi.org/")[1] : linkLabel;
-  return `<article>
-    <p class="publication-title"><button type="button" data-publication="${item.id}">${item.title}</button></p>
-    <p class="publication-authors">${authorHtml(item.authors)}</p>
-    <p class="publication-venue"><em>${item.journal}</em>${item.date ? `, ${item.date}` : ""}${item.doi ? `, <a href="${item.doi}" target="_blank" rel="noreferrer">${linkText}</a>` : ""}</p>
-    <div class="publication-actions"><button type="button" data-publication="${item.id}">Abs</button>${item.doi ? `<a href="${item.doi}" target="_blank" rel="noreferrer">${linkLabel}</a>` : ""}</div>
-  </article>`;
+const recentResults = document.querySelector("#recent-publication-results");
+if (recentResults) {
+  recentResults.innerHTML = publications
+    .filter((item) => item.thumbnail && item.onlineDate)
+    .sort((a, b) => b.onlineDate.localeCompare(a.onlineDate))
+    .slice(0, 5)
+    .map((item) => publicationHtml(item, true))
+    .join("");
 }
 
 const monthRank = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 function publicationYear(item) {
-  return Number(String(item.date).match(/20\d{2}/)?.[0] || 0);
+  return Number(item.date.match(/20\d{2}/)?.[0] || 0);
 }
 function publicationMonth(item) {
-  return monthRank[String(item.date).slice(0, 3)] || 0;
+  return monthRank[item.date.slice(0, 3)] || 0;
 }
 
 const results = document.querySelector("#publication-results");
 if (results) {
-  results.innerHTML = "";
-
-  const journals = publications.filter((item) => !preprintIds.has(item.id));
-  const years = [...new Set(journals.map(publicationYear).filter(Boolean))].sort((a, b) => b - a);
-
-  years.forEach((year) => {
-    const heading = document.createElement("div");
-    heading.className = "publication-year";
-    heading.innerHTML = `<h2>${year}</h2>`;
-    const list = document.createElement("div");
-    list.className = "publication-list";
-
-    journals
+  const years = [...new Set(publications.map(publicationYear).filter(Boolean))].sort((a, b) => b - a);
+  results.innerHTML = years.map((year) => {
+    const papers = publications
       .filter((item) => publicationYear(item) === year)
-      .sort((a, b) => publicationMonth(b) - publicationMonth(a))
-      .forEach((item) => list.insertAdjacentHTML("beforeend", outputHtml(item)));
+      .sort((a, b) => publicationMonth(b) - publicationMonth(a) || (b.onlineDate || "").localeCompare(a.onlineDate || ""))
+      .map((item) => publicationHtml(item))
+      .join("");
+    return `<section class="publication-year-group" aria-labelledby="publications-${year}">
+      <h3 class="publication-year" id="publications-${year}">${year}</h3>
+      <div class="publication-list">${papers}</div>
+    </section>`;
+  }).join("");
 
-    results.append(heading, list);
+  document.querySelectorAll(".publication-filters button").forEach((button) => {
+    const topic = button.dataset.topic;
+    const count = publications.filter((item) => topic === "all" || publicationTopics.get(item.title)?.includes(topic)).length;
+    button.querySelector("span").textContent = String(count);
   });
-
-  const preprintHeading = document.createElement("div");
-  preprintHeading.className = "publication-year";
-  preprintHeading.innerHTML = "<h2>Preprints &amp; Working Papers</h2>";
-  const preprintList = document.createElement("div");
-  preprintList.className = "publication-list";
-  publications
-    .filter((item) => preprintIds.has(item.id))
-    .forEach((item) => preprintList.insertAdjacentHTML("beforeend", outputHtml(item)));
-  results.append(preprintHeading, preprintList);
 }
-
-// Match a few journal labels to the supplied Scholar snapshot.
-const metadataOverrides = {
-  "digital-quality-gradient": { journal: "Digital Health 12, 20552076261465140", date: "2026" },
-  "sinking-city": { journal: "Data in Brief, 113048", date: "2026" }
-};
-Object.entries(metadataOverrides).forEach(([id, override]) => {
-  const item = publications.find((publication) => publication.id === id);
-  if (!item) return;
-  item.journal = override.journal;
-  item.date = override.date;
-});
-
-// Refresh counts after all Scholar records have been reconciled.
-document.querySelectorAll(".publication-filters button").forEach((button) => {
-  const topic = button.dataset.topic;
-  const count = topic === "all"
-    ? publicationTopics.size
-    : [...publicationTopics.values()].filter((topics) => topics.includes(topic)).length;
-  const span = button.querySelector("span");
-  if (span) span.textContent = String(count);
-});
-
-// Bind modal actions for dynamically rendered publications.
-document.querySelectorAll("#publication-results [data-publication]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const item = publications.find((publication) => publication.id === button.dataset.publication);
-    if (item && publicationModal) openPublication(item, button);
-  });
-});
 
 if (publicationTopics.size !== publications.length || new Set(publications.map((item) => item.id)).size !== publications.length) {
   console.warn("Publication alignment warning:", {

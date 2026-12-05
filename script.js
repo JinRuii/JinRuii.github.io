@@ -124,8 +124,8 @@ const publications = [
     date: "Nov 2026",
     onlineDate: "2026-10-30",
     thumbnail: {
-      file: "gba-flood-scenario-comparison.webp",
-      alt: "Share of grid cells with high or very high modeled flood susceptibility: 29.80% at baseline and 58.79% in the strongest browning scenario"
+      file: "gba-flood-susceptibility-map.webp",
+      alt: "Greater Bay Area flood susceptibility map and city-level susceptibility distributions"
     },
     title: "Is urban browning more than impervious expansion? Linking landscape-pattern reorganization to flood susceptibility in the Greater Bay Area",
     authors: "Jingyao Cui, Yichen Zhang, Jiquan Zhang, Jin Rui & Li Guo",

@@ -215,7 +215,7 @@ footer h2 {
   gap: 4px;
 }
 .research-channel-platform { font-size: 12px; }
-.research-channel-label strong { color: #173a55; font-size: 17px; }
+.research-channel-label strong { color: var(--heading); font-size: 17px; }
 .research-channel-name { color: #355974; font-size: 14px; }
 .intro-section > .prospective-students-note {
   margin: 23px 0 0;
@@ -338,8 +338,6 @@ footer h2 {
   font-size: 13px;
 }
 .publication-list { margin: 0; padding: 0; }
-.publication-list article { padding: 0 0 30px; }
-.publication-list article:last-child { padding-bottom: 0; }
 .publication-list p {
   margin: 2px 0;
   color: var(--muted);

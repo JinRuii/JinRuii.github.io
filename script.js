@@ -124,7 +124,7 @@ const publications = [
     date: "Nov 2026",
     onlineDate: "2026-10-30",
     thumbnail: {
-      file: "gba-flood-susceptibility.webp",
+      file: "gba-flood-scenario-comparison.webp",
       alt: "Share of grid cells with high or very high modeled flood susceptibility: 29.80% at baseline and 58.79% in the strongest browning scenario"
     },
     title: "Is urban browning more than impervious expansion? Linking landscape-pattern reorganization to flood susceptibility in the Greater Bay Area",
@@ -477,3 +477,15 @@ document.querySelectorAll(".research-interest-media").forEach((button) => {
     button.setAttribute("aria-pressed", String(isZoomed));
   });
 });
+
+const journeyVideo = document.querySelector("#academic-journey-video");
+if (journeyVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    journeyVideo.play().catch(() => {
+      // Native controls remain available when autoplay is blocked.
+    });
+  }, { threshold: 0.4 });
+  observer.observe(journeyVideo);
+}

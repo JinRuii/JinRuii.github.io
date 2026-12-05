@@ -489,3 +489,22 @@ if (journeyVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").match
   }, { threshold: 0.4 });
   observer.observe(journeyVideo);
 }
+
+const projectBanner = document.querySelector("#sinking-city-banner");
+const projectMotionToggle = document.querySelector(".project-motion-toggle");
+if (projectBanner && projectMotionToggle) {
+  const stillSource = projectBanner.getAttribute("src");
+  let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function renderProjectBanner() {
+    projectBanner.src = playing ? projectBanner.dataset.motionSrc : stillSource;
+    projectMotionToggle.textContent = playing ? "Pause animation" : "Play animation";
+  }
+
+  projectMotionToggle.addEventListener("click", () => {
+    playing = !playing;
+    renderProjectBanner();
+  });
+  renderProjectBanner();
+  projectMotionToggle.hidden = false;
+}

@@ -500,6 +500,13 @@ footer h2 {
   border-top: 1px solid var(--line);
 }
 .project-list article:last-child { padding-bottom: 0; }
+.project-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
 .project-eyebrow {
   margin: 0 0 5px !important;
   color: var(--light-muted);
@@ -508,6 +515,15 @@ footer h2 {
   text-transform: uppercase;
 }
 .project-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 0 !important; }
+.project-motion-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--link);
+  font-size: 13px;
+  cursor: pointer;
+}
+.project-motion-toggle:hover { color: var(--link-hover); text-decoration: underline; }
 
 .timeline { border-top: 1px solid var(--line); }
 .timeline article {

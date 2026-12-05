@@ -490,27 +490,44 @@ if (journeyVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").match
   observer.observe(journeyVideo);
 }
 
-const projectBanners = document.querySelector("#research-project-list");
+const projectVideos = document.querySelectorAll("#research-project-list video.project-banner");
 const projectMotionToggle = document.querySelector(".project-motion-toggle");
-if (projectBanners && projectMotionToggle) {
-  const sinkingCity = projectBanners.querySelector("#sinking-city-banner");
-  const stillSource = sinkingCity.getAttribute("src");
-  projectBanners.querySelectorAll(".project-banner-drift").forEach((banner) => {
-    const image = banner.querySelector("img");
-    banner.style.setProperty("--banner-art", `url("${image.src}")`);
-  });
+if (projectMotionToggle && projectVideos.length) {
   let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const visibleVideos = new Set();
 
-  function renderProjectBanners() {
-    projectBanners.classList.toggle("is-playing-banners", playing);
-    sinkingCity.src = playing ? sinkingCity.dataset.motionSrc : stillSource;
+  function updateProjectVideo(video) {
+    if (playing && visibleVideos.has(video)) {
+      video.play().catch(() => {
+        // The play button can retry if the browser blocks autoplay.
+      });
+    } else {
+      video.pause();
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target: video, intersectionRatio }) => {
+        if (intersectionRatio >= 0.25) visibleVideos.add(video);
+        else visibleVideos.delete(video);
+        updateProjectVideo(video);
+      });
+    }, { threshold: 0.25 });
+    projectVideos.forEach(video => observer.observe(video));
+  } else {
+    projectVideos.forEach(video => visibleVideos.add(video));
+  }
+
+  function renderProjectVideos() {
     projectMotionToggle.textContent = playing ? "Pause animations" : "Play animations";
+    projectVideos.forEach(updateProjectVideo);
   }
 
   projectMotionToggle.addEventListener("click", () => {
     playing = !playing;
-    renderProjectBanners();
+    renderProjectVideos();
   });
-  renderProjectBanners();
+  renderProjectVideos();
   projectMotionToggle.hidden = false;
 }

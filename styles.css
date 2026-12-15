@@ -288,7 +288,7 @@ footer h2 {
   background: #f2f2f2;
   cursor: zoom-in;
 }
-.research-interest-media img {
+.research-interest-media :is(img, video) {
   display: block;
   width: 100%;
   height: 100%;
@@ -296,9 +296,9 @@ footer h2 {
   transform: scale(1);
   transition: transform 320ms ease;
 }
-.research-interest-media:hover img { transform: scale(1.04); }
+.research-interest-media:hover :is(img, video) { transform: scale(1.04); }
 .research-interest-media.is-zoomed { cursor: zoom-out; }
-.research-interest-media.is-zoomed img { transform: scale(1.1); }
+.research-interest-media.is-zoomed :is(img, video) { transform: scale(1.1); }
 .research-interest-media:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 3px;
@@ -658,5 +658,5 @@ footer .copyright {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .research-interest-media img { transition: none; }
+  .research-interest-media :is(img, video) { transition: none; }
 }
